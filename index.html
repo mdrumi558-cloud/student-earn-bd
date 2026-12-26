@@ -1,80 +1,200 @@
+
 <!doctype html>
 <html lang="bn">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#1457d9">
-<title>Student Earn BD — Learn • Grow • Earn</title>
+<title>Student Earn BD</title>
 <style>
-:root{--blue:#1457d9;--blue2:#0d3f9f;--sky:#eaf2ff;--ink:#14213d;--muted:#64748b;--line:#e3eaf5;--white:#fff;--green:#159b70}
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Noto Sans Bengali",sans-serif;background:#f5f8ff;color:var(--ink)}
-header{background:linear-gradient(120deg,#0d3f9f,#2878f0);color:white;padding:18px 5%;display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap}
-.brand{font-size:22px;font-weight:800;letter-spacing:.2px}.brand span{color:#bfe0ff}
-nav{display:flex;gap:18px;flex-wrap:wrap}nav a{color:#eaf2ff;text-decoration:none;font-size:14px}
-.wrap{max-width:1120px;margin:auto;padding:28px 18px}
-.hero{background:linear-gradient(120deg,#1457d9,#3989ff);color:white;border-radius:22px;padding:34px;display:grid;grid-template-columns:1.5fr 1fr;gap:20px;align-items:center;box-shadow:0 14px 35px #1457d926}
-.hero h1{font-size:clamp(28px,4vw,42px);line-height:1.2;margin:0 0 12px}.hero p{color:#e6efff;line-height:1.7;margin:0 0 20px}.pill{display:inline-block;background:#ffffff22;border:1px solid #ffffff55;padding:7px 12px;border-radius:30px;font-size:12px;margin-bottom:12px}
-.btn{border:0;border-radius:11px;padding:11px 17px;background:white;color:var(--blue2);font-weight:700;cursor:pointer}.btn.blue{background:var(--blue);color:white}.btn:focus{outline:3px solid #9fc5ff}
-.hero-card{background:#ffffff18;border:1px solid #ffffff55;border-radius:18px;padding:20px}.hero-card small{color:#dbeafe}.hero-card strong{display:block;font-size:32px;margin:8px 0}
-.ad{border:1.5px dashed #9bb9e8;background:#f0f6ff;color:#60779e;border-radius:14px;text-align:center;padding:17px;margin:22px 0;font-size:13px}.ad b{display:block;color:#42618e;font-size:12px;margin-bottom:5px;letter-spacing:.8px}
-.section-title{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:30px 0 14px}.section-title h2{margin:0;font-size:22px}.section-title p{margin:0;color:var(--muted);font-size:13px}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.stat,.card{background:white;border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:0 5px 18px #183b7410}
-.stat span{color:var(--muted);font-size:13px}.stat strong{display:block;font-size:25px;margin-top:6px;color:var(--blue2)}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.card h3{margin:10px 0 7px;font-size:17px}.card p{color:var(--muted);font-size:13px;line-height:1.6;margin:0 0 14px}.icon{width:42px;height:42px;border-radius:12px;background:var(--sky);display:grid;place-items:center;font-size:21px}
-.task-meta{display:flex;align-items:center;justify-content:space-between;margin:12px 0;color:var(--muted);font-size:12px}.tag{background:#e9f8f2;color:#08734f;border-radius:20px;padding:5px 9px;font-weight:700}
-.notice{background:#fff8e6;border:1px solid #f5df9d;border-radius:13px;padding:14px;color:#775b16;font-size:13px;line-height:1.6;margin-top:18px}
-footer{text-align:center;color:var(--muted);font-size:12px;padding:25px 15px}
-@media(max-width:760px){.hero{grid-template-columns:1fr;padding:24px}.stats{grid-template-columns:1fr 1fr}.grid{grid-template-columns:1fr 1fr}nav{gap:10px}}
-@media(max-width:480px){.stats,.grid{grid-template-columns:1fr}.brand{font-size:19px}header{padding:15px 18px}}
+*{box-sizing:border-box}
+body{margin:0;background:#f2f6ff;color:#14213d;font-family:system-ui,sans-serif}
+header{background:#1457d9;color:white;padding:20px;text-align:center;font-size:23px;font-weight:bold}
+main{max-width:650px;margin:25px auto;padding:15px}
+.card{background:white;border-radius:16px;padding:22px;margin-bottom:18px;box-shadow:0 5px 20px #0001}
+h2{color:#1457d9;margin-top:0}
+input{width:100%;padding:13px;margin:8px 0;border:1px solid #ccd6e8;border-radius:9px;font-size:15px}
+button{padding:12px 17px;border:0;border-radius:9px;background:#1457d9;color:white;font-weight:bold;cursor:pointer;margin:5px 3px}
+button:disabled{opacity:.6}
+.secondary{background:#eaf2ff;color:#1457d9}
+.hidden{display:none}
+#message{padding:12px;background:#eaf2ff;border-radius:9px;margin:12px 0;line-height:1.6}
+.stat{background:#eaf2ff;padding:16px;border-radius:12px;margin:10px 0}
+footer{text-align:center;color:#64748b;padding:20px;font-size:13px}
 </style>
 </head>
 <body>
-<header>
-  <div class="brand">STUDENT <span>EARN BD</span></div>
-  <nav aria-label="প্রধান মেনু"><a href="#home">হোম</a><a href="#tasks">কাজ</a><a href="#learn">শিখুন</a><a href="#wallet">ওয়ালেট</a></nav>
-</header>
-<main class="wrap" id="home">
-  <section class="hero">
-    <div>
-      <div class="pill">শিক্ষার্থীদের শেখা ও দক্ষতা উন্নয়নের প্ল্যাটফর্ম</div>
-      <h1>শিখুন, দক্ষতা বাড়ান,<br>নিজের ভবিষ্যৎ গড়ুন</h1>
-      <p>Student Earn BD-তে শেখার রিসোর্স, অনুশীলন ও নিরাপদ ডিজিটাল কাজের ধারণা এক জায়গায়।</p>
-      <button class="btn" onclick="document.querySelector('#tasks').scrollIntoView({behavior:'smooth'})">কাজগুলো দেখুন ↓</button>
-    </div>
-    <div class="hero-card"><small>আপনার ডেমো পয়েন্ট</small><strong id="heroPoints">১২০ পয়েন্ট</strong><small>এটি শুধু প্রিভিউ—বাস্তব টাকা নয়।</small></div>
-  </section>
 
-  <div class="ad"><b>ADVERTISEMENT SPACE</b>এখানে অনুমোদিত বিজ্ঞাপন নেটওয়ার্কের বিজ্ঞাপন দেখানো যেতে পারে।</div>
+<header>STUDENT EARN BD</header>
 
-  <div class="section-title"><div><h2>আপনার ড্যাশবোর্ড</h2><p>নমুনা তথ্য — বাস্তব অ্যাকাউন্ট নয়</p></div></div>
-  <section class="stats" id="wallet">
-    <div class="stat"><span>মোট পয়েন্ট</span><strong id="points">১২০</strong></div>
-    <div class="stat"><span>সম্পন্ন অনুশীলন</span><strong id="done">২</strong></div>
-    <div class="stat"><span>যোগ্যতার অবস্থা</span><strong style="font-size:18px;color:var(--green)">শেখা চলছে</strong></div>
-  </section>
+<main>
 
-  <div class="section-title" id="tasks"><div><h2>শেখার ও অনুশীলনের কাজ</h2><p>প্রতিটি কাজের উদ্দেশ্য দক্ষতা বাড়ানো</p></div></div>
-  <section class="grid">
-    <article class="card"><div class="icon">🧠</div><h3>সাধারণ জ্ঞান কুইজ</h3><p>ছোট কুইজের মাধ্যমে জ্ঞান যাচাই করুন।</p><div class="task-meta"><span>৫ মিনিট</span><span class="tag">+১০ ডেমো পয়েন্ট</span></div><button class="btn blue" onclick="completeTask(this,10)">অনুশীলন সম্পন্ন</button></article>
-    <article class="card"><div class="icon">⌨️</div><h3>টাইপিং অনুশীলন</h3><p>বাংলা ও ইংরেজি টাইপিংয়ের চর্চা করুন।</p><div class="task-meta"><span>১০ মিনিট</span><span class="tag">+১৫ ডেমো পয়েন্ট</span></div><button class="btn blue" onclick="completeTask(this,15)">অনুশীলন সম্পন্ন</button></article>
-    <article class="card" id="learn"><div class="icon">💡</div><h3>ডিজিটাল দক্ষতা</h3><p>ইন্টারনেট নিরাপত্তা ও অনলাইন কাজের বেসিক শিখুন।</p><div class="task-meta"><span>৮ মিনিট</span><span class="tag">+১০ ডেমো পয়েন্ট</span></div><button class="btn blue" onclick="completeTask(this,10)">অনুশীলন সম্পন্ন</button></article>
-  </section>
+<div id="authArea">
 
-  <div class="ad"><b>ADVERTISEMENT SPACE</b>বিজ্ঞাপন দেখানোর আগে বিজ্ঞাপন নেটওয়ার্কের নীতিমালা ও বয়স-সংক্রান্ত শর্ত মানতে হবে।</div>
-  <div class="notice"><b>গুরুত্বপূর্ণ:</b> এই ওয়েবসাইটটি একটি ফ্রন্ট-এন্ড ডেমো। এখানে দেখানো পয়েন্ট বা বিজ্ঞাপন-স্থান থেকে বাস্তবে আয় বা টাকা উত্তোলন হয় না। বাস্তব বিজ্ঞাপন চালু করতে অনুমোদিত বিজ্ঞাপন নেটওয়ার্ক, নিজস্ব ডোমেইন/হোস্টিং, গোপনীয়তা নীতি, প্রয়োজনীয় সম্মতি এবং নীতিমালা মেনে যাচাই সম্পন্ন করতে হবে। ভুয়া ক্লিক, বিজ্ঞাপন দেখার বিনিময়ে জোর করে ক্লিক, বা নিশ্চিত আয়ের দাবি করা যাবে না।</div>
+<section class="card">
+<h2>Student Registration</h2>
+<input id="regName" placeholder="শিক্ষার্থীর নাম" maxlength="60">
+<input id="regEmail" type="email" placeholder="Email Address">
+<input id="regPassword" type="password" placeholder="Password (কমপক্ষে ৬ অক্ষর)">
+<input id="regConfirm" type="password" placeholder="Confirm Password">
+<button id="registerBtn">Register</button>
+</section>
+
+<section class="card">
+<h2>Student Login</h2>
+<input id="loginEmail" type="email" placeholder="Email Address">
+<input id="loginPassword" type="password" placeholder="Password">
+<button id="loginBtn">Login</button>
+</section>
+
+<div id="message" role="status">প্রথমে Registration করুন অথবা Login করুন।</div>
+</div>
+
+<section id="dashboard" class="card hidden">
+<h2>Welcome to Student Earn BD!</h2>
+<p>স্বাগতম, <strong id="studentName"></strong></p>
+<p id="studentEmail"></p>
+
+<div class="stat">
+<strong>১২০ ডেমো পয়েন্ট</strong>
+<p>এগুলো শুধু নমুনা পয়েন্ট, বাস্তব টাকা নয়।</p>
+</div>
+
+<h3>শেখার কাজ</h3>
+<p>🧠 সাধারণ জ্ঞান কুইজ</p>
+<p>⌨️ টাইপিং অনুশীলন</p>
+<p>💡 ডিজিটাল দক্ষতা</p>
+
+<button id="logoutBtn">Logout</button>
+</section>
+
 </main>
-<footer>© 2026 Student Earn BD · Learn • Work • Grow</footer>
-<script>
-let points=120, done=2;
-const bn=n=>String(n).replace(/\d/g,d=>"০১২৩৪৫৬৭৮৯"[d]);
-function completeTask(btn,value){
-  if(btn.dataset.done==="1")return;
-  btn.dataset.done="1";btn.textContent="সম্পন্ন হয়েছে";btn.disabled=true;btn.style.opacity=".65";
-  points+=value;done++;
-  document.getElementById("points").textContent=bn(points);
-  document.getElementById("heroPoints").textContent=bn(points)+" পয়েন্ট";
-  document.getElementById("done").textContent=bn(done);
+
+<footer>© 2026 Student Earn BD · Learn • Grow • Grow</footer>
+
+<script type="module">
+import { initializeApp }
+from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
+
+import {
+ getAuth,
+ createUserWithEmailAndPassword,
+ signInWithEmailAndPassword,
+ sendEmailVerification,
+ updateProfile,
+ signOut,
+ onAuthStateChanged
+} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
+
+// তোমার Firebase configuration
+const firebaseConfig = {
+ apiKey: "AIzaSyD2oigXMXAsGvk_znvJtE75WO7IuQ4CreU",
+ authDomain: "student-earn-bd-2e5ea.firebaseapp.com",
+ projectId: "student-earn-bd-2e5ea",
+ storageBucket: "student-earn-bd-2e5ea.firebasestorage.app",
+ messagingSenderId: "625594540989",
+ appId: "1:625594540989:web:614cc411251267391068d4",
+ measurementId: "G-GNCV3P8YX9"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+
+const message = document.getElementById("message");
+
+function showMessage(text){
+ message.textContent = text;
 }
+
+document.getElementById("registerBtn").addEventListener("click", async ()=>{
+ const name = document.getElementById("regName").value.trim();
+ const email = document.getElementById("regEmail").value.trim();
+ const password = document.getElementById("regPassword").value;
+ const confirm = document.getElementById("regConfirm").value;
+
+ if(!name || !email || !password || !confirm){
+  showMessage("সব ঘর পূরণ করুন।");
+  return;
+ }
+
+ if(password.length < 6){
+  showMessage("Password কমপক্ষে ৬ অক্ষরের হতে হবে।");
+  return;
+ }
+
+ if(password !== confirm){
+  showMessage("দুটি Password মিলছে না।");
+  return;
+ }
+
+ try{
+  const result = await createUserWithEmailAndPassword(auth,email,password);
+
+  await updateProfile(result.user,{
+   displayName:name
+  });
+
+  await sendEmailVerification(result.user);
+  await signOut(auth);
+
+  showMessage("Registration সফল হয়েছে! আপনার Email-এ Verification Link পাঠানো হয়েছে। Email যাচাই করে Login করুন।");
+
+ }catch(error){
+  showMessage("সমস্যা হয়েছে: "+error.message);
+ }
+});
+
+document.getElementById("loginBtn").addEventListener("click",async ()=>{
+ const email = document.getElementById("loginEmail").value.trim();
+ const password = document.getElementById("loginPassword").value;
+
+ if(!email || !password){
+  showMessage("Email ও Password দিন।");
+  return;
+ }
+
+ try{
+  const result = await signInWithEmailAndPassword(auth,email,password);
+
+  await result.user.reload();
+
+  if(!result.user.emailVerified){
+   await signOut(auth);
+   showMessage("আগে আপনার Email Verification সম্পন্ন করুন।");
+   return;
+  }
+
+  showMessage("Login সফল হয়েছে!");
+
+ }catch(error){
+  showMessage("Login হয়নি: "+error.message);
+ }
+});
+
+document.getElementById("logoutBtn").addEventListener("click",async ()=>{
+ await signOut(auth);
+ showMessage("আপনি Logout করেছেন।");
+});
+
+onAuthStateChanged(auth,async (user)=>{
+ if(user){
+  await user.reload();
+
+  if(!user.emailVerified){
+   await signOut(auth);
+   return;
+  }
+
+  document.getElementById("authArea").classList.add("hidden");
+  document.getElementById("dashboard").classList.remove("hidden");
+  document.getElementById("studentName").textContent=user.displayName || "Student";
+  document.getElementById("studentEmail").textContent=user.email || "";
+
+ }else{
+  document.getElementById("authArea").classList.remove("hidden");
+  document.getElementById("dashboard").classList.add("hidden");
+ }
+});
 </script>
 </body>
 </html>
