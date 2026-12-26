@@ -1,5 +1,3 @@
-
-<!doctype html>
 <html lang="bn">
 <head>
 <meta charset="utf-8">
@@ -181,61 +179,4 @@ startQuiz();
 window.closeQuiz=()=>{
 document.getElementById("quizArea").classList.add("hidden");
 document.getElementById("dashboard").classList.remove("hidden");
-};
-window.startQuiz=()=>{
-current=0;score=0;
-document.getElementById("quizResult").classList.add("hidden");
-document.getElementById("backBtn").classList.remove("hidden");
-showQuestion();
-};
-function showQuestion(){
-answered=false;
-const q=questions[current];
-document.getElementById("questionNumber").textContent=`প্রশ্ন ${current+1}/${questions.length}`;
-document.getElementById("questionText").textContent=q.q;
-document.getElementById("feedback").textContent="";
-document.getElementById("nextBtn").classList.add("hidden");
-const box=document.getElementById("options");
-box.innerHTML="";
-q.a.forEach((answer,index)=>{
-const b=document.createElement("button");
-b.className="option";
-b.textContent=answer;
-b.onclick=()=>chooseAnswer(index);
-box.appendChild(b);
-});
-}
-function chooseAnswer(index){
-if(answered)return;
-answered=true;
-const q=questions[current];
-const buttons=document.querySelectorAll(".option");
-buttons.forEach((b,i)=>{
-b.disabled=true;
-if(i===q.c)b.classList.add("correct");
-if(i===index&&index!==q.c)b.classList.add("wrong");
-});
-if(index===q.c){score+=10;document.getElementById("feedback").textContent="সঠিক উত্তর! +১০ ডেমো পয়েন্ট";}
-else{document.getElementById("feedback").textContent="ভুল উত্তর। সঠিক উত্তরটি সবুজ রঙে দেখানো হয়েছে।";}
-if(current===questions.length-1){
-document.getElementById("nextBtn").textContent="ফলাফল দেখুন";
-}else{
-document.getElementById("nextBtn").textContent="পরের প্রশ্ন";
-}
-document.getElementById("nextBtn").classList.remove("hidden");
-}
-window.nextQuestion=()=>{
-current++;
-if(current<questions.length){showQuestion();return;}
-document.getElementById("questionNumber").textContent="";
-document.getElementById("questionText").textContent="";
-document.getElementById("options").innerHTML="";
-document.getElementById("feedback").textContent="";
-document.getElementById("nextBtn").classList.add("hidden");
-document.getElementById("backBtn").classList.add("hidden");
-document.getElementById("quizResult").classList.remove("hidden");
-document.getElementById("scoreText").textContent=`তোমার স্কোর: ${score} / 100`;
-};
-</script>
-</body>
-</html>
+  
