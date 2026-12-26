@@ -2,260 +2,345 @@
 <html lang="bn">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Student Earn BD</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#f1f5fb;font-family:Arial,sans-serif;color:#172554}
-header{background:#1557d5;color:white;padding:22px;text-align:center}
-main{max-width:600px;margin:20px auto;padding:15px}
-.card{background:white;padding:20px;border-radius:15px;margin:15px 0;box-shadow:0 3px 12px #0001}
-input,button{width:100%;padding:13px;margin:7px 0;border-radius:9px;border:1px solid #ccd5e5;font-size:16px}
-button{background:#1557d5;color:white;border:0;font-weight:bold}
-button:disabled{background:#9ca3af}
-h2{margin-top:0}
-.points{font-size:35px;font-weight:bold;color:#1557d5}
-.small{color:#64748b;font-size:13px}
-.hidden{display:none}
-.task{border:1px solid #dbe4f0;padding:14px;border-radius:10px;margin:10px 0}
+body{margin:0;background:#eaf3ff;color:#10245a;font-family:Arial,sans-serif}
+header{background:linear-gradient(120deg,#001747,#0757c9);color:white;padding:22px 15px;text-align:center}
+header h1{font-size:30px;margin:0}
+header h1 span{color:#ffd52a}
+header p{margin:8px}
+nav{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:15px}
+nav span{background:#073b91;padding:9px 15px;border-radius:22px}
+main{max-width:850px;margin:auto;padding:12px}
+.card{background:white;border-radius:18px;padding:17px;margin:13px 0;box-shadow:0 4px 14px #163b7720}
+.profile{background:linear-gradient(120deg,#001a50,#0754c5);color:white;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.points{font-size:32px;color:#ffdc28;font-weight:bold}
+input{width:100%;padding:13px;border:2px solid #c6d7f5;border-radius:10px;font-size:16px;margin:8px 0}
+button{padding:12px 16px;border:0;border-radius:11px;background:#075be5;color:white;font-size:16px;font-weight:bold;cursor:pointer}
+button:disabled{opacity:.5}
+.full{width:100%}
+.auth{max-width:500px;margin:25px auto}
+.hidden{display:none!important}
+.taskhead{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.timer{background:#ffe1ed;color:#df1645;padding:10px 15px;border-radius:25px;font-weight:bold;font-size:20px}
+.question{background:#edf3ff;border:2px solid #b8ceff;padding:17px;border-radius:15px;margin:12px 0;font-size:20px;font-weight:bold}
+.answer{display:block;width:100%;text-align:left;margin:8px 0;background:#fff;color:#142d63;border:2px solid #c7d7f5}
+.answer.correct{background:#d6ffe2;color:#08752e;border-color:#12b85a}
+.answer.wrong{background:#ffe0e0;color:#c00022;border-color:#e32340}
+.feedback{font-weight:bold;padding:12px;border-radius:10px}
+.good{background:#d8ffe4;color:#08752e}
+.bad{background:#ffe0e0;color:#c00022}
+.info{background:#e8f4ff;color:#0752a8}
+.progress{height:12px;background:#dce6f4;border-radius:20px;overflow:hidden}
+.progress div{height:100%;background:linear-gradient(90deg,#00bd56,#08a5e8);width:0}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.tile{padding:15px;border-radius:15px;color:white;font-weight:bold}
+.purple{background:linear-gradient(120deg,#387dff,#7200d8)}
+.green{background:linear-gradient(120deg,#00c65a,#00652e)}
+.orange{background:linear-gradient(120deg,#ffb000,#f04a00)}
+.teal{background:linear-gradient(120deg,#00b9d5,#00528c)}
+.small{font-size:13px;color:#64748b}
+footer{text-align:center;background:#001747;color:#ffe13b;padding:22px;margin-top:20px}
+@media(max-width:500px){.grid{grid-template-columns:1fr}.profile{display:block}.question{font-size:18px}}
 </style>
 </head>
 <body>
-
 <header>
-<h1>Student Earn BD</h1>
+<h1>🎓 Student <span>Earn BD</span></h1>
 <p>শেখো, অনুশীলন করো, পয়েন্ট অর্জন করো</p>
+<nav><span>🏠 Home</span><span>🏆 Leaderboard</span><span>🎁 Rewards</span><span>👤 Profile</span></nav>
 </header>
 
 <main>
-<section id="auth" class="card">
+<section id="auth" class="card auth">
 <h2>অ্যাকাউন্ট তৈরি / Login</h2>
 <input id="name" placeholder="তোমার নাম">
 <input id="email" type="email" placeholder="ইমেইল">
 <input id="password" type="password" placeholder="পাসওয়ার্ড">
-<button id="signup">Registration</button>
-<button id="login">Login</button>
-<p id="message" class="small"></p>
+<button class="full" id="signup">Registration</button>
+<button class="full" id="login">Login</button>
+<p id="authMsg"></p>
 </section>
 
-<section id="dashboard" class="hidden">
-<div class="card">
-<h2>স্বাগতম, <span id="username"></span></h2>
-<p>তোমার মোট পয়েন্ট</p>
+<section id="app" class="hidden">
+<div class="card profile">
+<div>
+<h2>স্বাগতম, <span id="username">শিক্ষার্থী</span></h2>
+<p>🎓 শিক্ষার্থী</p>
+</div>
+<div>
+<p>⭐ মোট পয়েন্ট</p>
 <div class="points" id="points">0</div>
-<p>আজকের পয়েন্ট: <span id="today">0</span> / 500</p>
-<p class="small">এগুলো শেখার জন্য ডেমো পয়েন্ট, বাস্তব টাকা নয়।</p>
+</div>
+<div>
+<p>📅 আজকের পয়েন্ট</p>
+<h2><span id="today">0</span> / 500</h2>
+</div>
 <button id="logout">Logout</button>
 </div>
 
 <div class="card">
-<h2>শেখার কাজ</h2>
-<div class="task">
-<h3>🧠 সাধারণ জ্ঞান কুইজ</h3>
-<p id="question">বাংলাদেশের রাজধানী কোনটি?</p>
-<button id="quizAnswer">ঢাকা</button>
-<button id="wrongAnswer">চট্টগ্রাম</button>
-<p id="quizMessage"></p>
+<div class="taskhead">
+<h2>🚀 আজকের শেখার কাজ</h2>
+<span class="timer" id="timer">01:00</span>
+</div>
+<div class="progress"><div id="timebar"></div></div>
+
+<div class="grid">
+<div class="tile purple">🧠 সাধারণ জ্ঞান কুইজ</div>
+<div class="tile green">⌨️ টাইপিং অনুশীলন</div>
+<div class="tile orange">🌐 বাংলা ↔ ইংরেজি</div>
+<div class="tile teal">💻 ডিজিটাল দক্ষতা</div>
 </div>
 
-<div class="task">
-<h3>⌨️ টাইপিং অনুশীলন</h3>
-<p>নিচের বাক্যটি হুবহু লেখো:</p>
-<p><b id="sample">আমি প্রতিদিন নতুন কিছু শিখি।</b></p>
-<input id="typing" placeholder="এখানে টাইপ করো">
-<button id="typingSubmit">জমা দাও</button>
-<p id="typingMessage"></p>
-</div>
+<p class="small">প্রতিটি প্রশ্নে উত্তর দেওয়ার সময় ১ মিনিট। উত্তর দেওয়ার পর ৩০ সেকেন্ড অপেক্ষা করে পরবর্তী প্রশ্ন আসবে।</p>
 
-<div class="task">
-<h3>💡 ডিজিটাল দক্ষতা</h3>
-<p>নতুন দক্ষতা শেখার জন্য এই বিভাগটি তৈরি করা হচ্ছে।</p>
+<div class="question">
+<div class="taskhead">
+<span id="category">সাধারণ জ্ঞান</span>
+<span id="number" class="small">প্রশ্ন ১</span>
+</div>
+<p id="prompt"></p>
+<div id="choices"></div>
+<input id="written" class="hidden" placeholder="তোমার উত্তর লেখো">
+<button id="submit" class="full">উত্তর জমা দাও ✓</button>
+<div id="feedback"></div>
+<p id="nextInfo" class="small"></p>
 </div>
 </div>
 
 <div class="card">
-<h2>🏆 পয়েন্টের লক্ষ্য</h2>
+<h3>🏆 পয়েন্টের লক্ষ্য</h3>
 <p>২০০ → ২৫০ → ৩০০ → ৩৫০ → ৪০০ → ৫০০</p>
-<p>প্রতিটি অনুশীলনে ২০ পয়েন্ট।</p>
+<p>আজকের অগ্রগতি</p>
+<div class="progress"><div id="dailyBar"></div></div>
+<p class="small">প্রতিটি সঠিক উত্তরে ২০ পয়েন্ট। দৈনিক সর্বোচ্চ ৫০০ পয়েন্ট।</p>
+</div>
+
+<div class="card">
+<h3>📚 শেখার নিয়ম</h3>
+<p>✅ সঠিক উত্তর সবুজ দেখাবে।</p>
+<p>❌ ভুল উত্তর লাল দেখাবে।</p>
+<p>⏱️ উত্তর দেওয়ার সময় ১ মিনিট।</p>
+<p>🔄 উত্তর জমা দেওয়ার ৩০ সেকেন্ড পর নতুন প্রশ্ন।</p>
+<p>💡 পয়েন্ট শেখার অনুশীলনের জন্য, বাস্তব টাকা নয়।</p>
 </div>
 </section>
 </main>
 
+<footer>Dream Big • Learn More • Student Earn BD</footer>
+
 <script type="module">
-import { initializeApp } from
-"https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
+import {initializeApp} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
+import {getAuth,createUserWithEmailAndPassword,signInWithEmailAndPassword,sendEmailVerification,onAuthStateChanged,signOut,updateProfile} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
+import {getFirestore,doc,getDoc,setDoc,runTransaction} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
 
-import {
- getAuth, createUserWithEmailAndPassword,
- signInWithEmailAndPassword, sendEmailVerification,
- onAuthStateChanged, signOut, updateProfile
-} from
-"https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
-
-import {
- getFirestore, doc, getDoc, setDoc, runTransaction
-} from
-"https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
-
-const firebaseConfig = {
- apiKey: "AIzaSyD2oigXMXAsGvk_znvJtE75WO7IuQ4CreU",
- authDomain: "student-earn-bd-2e5ea.firebaseapp.com",
- projectId: "student-earn-bd-2e5ea",
- storageBucket: "student-earn-bd-2e5ea.firebasestorage.app",
- messagingSenderId: "625594540989",
- appId: "1:625594540989:web:614cc411251267391068d4",
- measurementId: "G-GNCV3P8YX9"
+const firebaseConfig={
+ apiKey:"AIzaSyD2oigXMXAsGvk_znJtE75WO7IuQ4CreU",
+ authDomain:"student-earn-bd-2e5ea.firebaseapp.com",
+ projectId:"student-earn-bd-2e5ea",
+ storageBucket:"student-earn-bd-2e5ea.firebasestorage.app",
+ messagingSenderId:"625594540989",
+ appId:"1:625594540989:web:614cc411251267391068d4",
+ measurementId:"G-GNCV3P8YX9"
 };
+const app=initializeApp(firebaseConfig);
+const auth=getAuth(app),db=getFirestore(app);
+const $=id=>document.getElementById(id);
+const today=()=>new Date().toLocaleDateString("en-CA");
 
-const app = initializeApp(firebaseConfig);
-const auth = getAuth(app);
-const db = getFirestore(app);
-
-const $ = id => document.getElementById(id);
-const todayKey = () => new Date().toLocaleDateString("en-CA");
-
-function message(text){
- $("message").textContent = text;
-}
-
-$("signup").onclick = async () => {
- const name = $("name").value.trim();
- const email = $("email").value.trim();
- const password = $("password").value;
-
- if(!name || !email || password.length < 6){
-  message("নাম, সঠিক ইমেইল এবং কমপক্ষে ৬ অক্ষরের পাসওয়ার্ড দাও।");
-  return;
- }
-
+$("signup").onclick=async()=>{
  try{
-  const result = await createUserWithEmailAndPassword(auth,email,password);
-  await updateProfile(result.user,{displayName:name});
-  await setDoc(doc(db,"users",result.user.uid),{
-   name:name, points:0, dailyPoints:0,
-   day:todayKey(), quizDone:false, typingDone:false
-  });
-  await sendEmailVerification(result.user);
-  message("ইমেইলে Verification Link পাঠানো হয়েছে। ইমেইল যাচাই করে Login করো।");
+  const n=$("name").value.trim(),e=$("email").value.trim(),p=$("password").value;
+  if(!n||!e||p.length<6)throw Error("নাম, ইমেইল ও কমপক্ষে ৬ অক্ষরের পাসওয়ার্ড দাও।");
+  const u=await createUserWithEmailAndPassword(auth,e,p);
+  await updateProfile(u.user,{displayName:n});
+  await setDoc(doc(db,"users",u.user.uid),{name:n,points:0,dailyPoints:0,day:today()});
+  await sendEmailVerification(u.user);
   await signOut(auth);
- }catch(e){
-  message("সমস্যা: "+e.message);
- }
+  $("authMsg").textContent="ইমেইল যাচাই করে Login করো।";
+ }catch(e){$("authMsg").textContent=e.message}
 };
-
-$("login").onclick = async () => {
+$("login").onclick=async()=>{
  try{
-  const result = await signInWithEmailAndPassword(
-   auth,$("email").value.trim(),$("password").value
-  );
-  if(!result.user.emailVerified){
-   await sendEmailVerification(result.user);
-   await signOut(auth);
-   message("আগে ইমেইল যাচাই করো। নতুন Verification Link পাঠানো হয়েছে।");
-  }
- }catch(e){
-  message("Login সমস্যা: "+e.message);
- }
+  const r=await signInWithEmailAndPassword(auth,$("email").value.trim(),$("password").value);
+  if(!r.user.emailVerified){await sendEmailVerification(r.user);await signOut(auth);$("authMsg").textContent="আগে ইমেইল যাচাই করো।"}
+ }catch(e){$("authMsg").textContent=e.message}
 };
+$("logout").onclick=()=>signOut(auth);
 
-onAuthStateChanged(auth,async user=>{
- if(user && user.emailVerified){
-  $("auth").classList.add("hidden");
-  $("dashboard").classList.remove("hidden");
-  $("username").textContent=user.displayName || "শিক্ষার্থী";
-  await loadData(user.uid);
+let userRef=null,bank=[],index=0,seconds=60,timer=null,waiting=false,answered=false,earnedToday=new Set();
+
+const questions=[
+ {type:"mc",cat:"সাধারণ জ্ঞান",q:"পৃথিবীর বায়ুমণ্ডলে সবচেয়ে বেশি কোন গ্যাস রয়েছে?",a:["অক্সিজেন","নাইট্রোজেন","কার্বন ডাই-অক্সাইড","হাইড্রোজেন"],correct:1},
+ {type:"mc",cat:"সাধারণ জ্ঞান",q:"আলোকবর্ষ কোনটির একক?",a:["সময়","দূরত্ব","আলো","বেগ"],correct:1},
+ {type:"mc",cat:"সাধারণ জ্ঞান",q:"মানবদেহের সবচেয়ে বড় অঙ্গ কোনটি?",a:["হৃদপিণ্ড","যকৃত","ত্বক","ফুসফুস"],correct:2},
+ {type:"mc",cat:"সাধারণ জ্ঞান",q:"DNA-এর পূর্ণরূপ কী?",a:["ডিঅক্সিরাইবোনিউক্লিক অ্যাসিড","ডাইনামিক নিউক্লিয়ার অ্যাসিড","ডাবল নাইট্রোজেন অ্যাসিড","কোনোটিই নয়"],correct:0},
+ {type:"mc",cat:"সাধারণ জ্ঞান",q:"বাংলাদেশের সংবিধান কার্যকর হয় কত সালে?",a:["১৯৭১","১৯৭২","১৯৭৩","১৯৭৫"],correct:1},
+
+ {type:"type",cat:"টাইপিং অনুশীলন",q:"নিচের বাক্যটি হুবহু টাইপ করো:",answer:"Knowledge is the key to success."},
+ {type:"type",cat:"টাইপিং অনুশীলন",q:"নিচের বাক্যটি হুবহু টাইপ করো:",answer:"Practice makes a person perfect."},
+ {type:"type",cat:"টাইপিং অনুশীলন",q:"নিচের বাক্যটি হুবহু টাইপ করো:",answer:"আমি প্রতিদিন নতুন কিছু শিখি।"},
+
+ {type:"write",cat:"বাংলা থেকে ইংরেজি",q:"ইংরেজিতে অনুবাদ করো: আমি ভবিষ্যতে একজন বিজ্ঞানী হতে চাই।",answers:["I want to be a scientist in the future.","I want to become a scientist in the future."]},
+ {type:"write",cat:"ইংরেজি থেকে বাংলা",q:"বাংলায় অনুবাদ করো: Education is the backbone of a nation.",answers:["শিক্ষা জাতির মেরুদণ্ড।","শিক্ষাই জাতির মেরুদণ্ড।"]},
+ {type:"write",cat:"বাংলা থেকে ইংরেজি",q:"ইংরেজিতে অনুবাদ করো: জ্ঞানই শক্তি।",answers:["Knowledge is power."]},
+ {type:"write",cat:"ইংরেজি থেকে বাংলা",q:"বাংলায় অনুবাদ করো: Time and tide wait for none.",answers:["সময় ও স্রোত কারও জন্য অপেক্ষা করে না।","সময় কারও জন্য অপেক্ষা করে না।"]},
+
+ {type:"mc",cat:"ডিজিটাল দক্ষতা",q:"নিচের কোনটি নিরাপদ পাসওয়ার্ডের ভালো উদাহরণ?",a:["123456","password","Rumi@Study2026!","abcdef"],correct:2},
+ {type:"mc",cat:"ডিজিটাল দক্ষতা",q:"ইমেইলে সন্দেহজনক লিংক পেলে কী করবে?",a:["সঙ্গে সঙ্গে খুলবে","বন্ধুকে পাঠাবে","লিংকে ক্লিক করবে না","পাসওয়ার্ড দেবে"],correct:2},
+ {type:"mc",cat:"ডিজিটাল দক্ষতা",q:"টু-ফ্যাক্টর অথেনটিকেশন কী কাজে লাগে?",a:["ইন্টারনেট দ্রুত করে","অ্যাকাউন্টে অতিরিক্ত নিরাপত্তা দেয়","ফাইল মুছে দেয়","স্ক্রিন বড় করে"],correct:1},
+ {type:"mc",cat:"ডিজিটাল দক্ষতা",q:"কোনটি ওয়েব ব্রাউজারের উদাহরণ?",a:["Google Chrome","MS Paint","Calculator","Notepad"],correct:0}
+];
+
+function shuffleQuestions(){
+ bank=[...questions].sort(()=>Math.random()-.5);
+ index=0;
+}
+function render(){
+ if(index>=bank.length)shuffleQuestions();
+ const q=bank[index];
+ answered=false;waiting=false;seconds=60;
+ $("category").textContent=q.cat;
+ $("number").textContent="প্রশ্ন "+(index+1);
+ $("prompt").textContent=q.q;
+ $("choices").innerHTML="";
+ $("written").classList.toggle("hidden",q.type==="mc");
+ $("written").value="";
+ $("feedback").innerHTML="";
+ $("nextInfo").textContent="";
+ $("submit").disabled=false;
+ if(q.type==="mc"){
+  q.a.forEach((v,i)=>{
+   const b=document.createElement("button");
+   b.className="answer";b.textContent=String.fromCharCode(65+i)+". "+v;
+   b.onclick=()=>selectAnswer(i);
+   $("choices").appendChild(b);
+  });
+  $("submit").classList.add("hidden");
  }else{
-  $("auth").classList.remove("hidden");
-  $("dashboard").classList.add("hidden");
+  $("submit").classList.remove("hidden");
  }
-});
-
-async function loadData(uid){
- const ref=doc(db,"users",uid);
- let snap=await getDoc(ref);
-
- if(!snap.exists()){
-  await setDoc(ref,{
-   name:auth.currentUser.displayName || "শিক্ষার্থী",
-   points:0,dailyPoints:0,day:todayKey(),
-   quizDone:false,typingDone:false
-  });
-  snap=await getDoc(ref);
- }
-
- let data=snap.data();
-
- if(data.day !== todayKey()){
-  await runTransaction(db,async tx=>{
-   const s=await tx.get(ref);
-   if(s.exists() && s.data().day !== todayKey()){
-    tx.update(ref,{
-     day:todayKey(),dailyPoints:0,
-     quizDone:false,typingDone:false
-    });
+ startTimer();
+}
+function startTimer(){
+ clearInterval(timer);
+ updateTimer();
+ timer=setInterval(()=>{
+  seconds--;
+  updateTimer();
+  if(seconds<=0){
+   clearInterval(timer);
+   if(!answered){
+    answered=true;
+    $("feedback").innerHTML='<div class="feedback bad">সময় শেষ! এই প্রশ্নটি বাদ গেছে।</div>';
+    $("submit").disabled=true;
+    $("nextInfo").textContent="৩০ সেকেন্ড পর পরবর্তী প্রশ্ন আসবে।";
+    scheduleNext();
    }
-  });
-  data=(await getDoc(ref)).data();
- }
-
- showData(data);
+  }
+ },1000);
 }
-
-function showData(data){
- $("points").textContent=data.points || 0;
- $("today").textContent=data.dailyPoints || 0;
+function updateTimer(){
+ $("timer").textContent="00:"+String(seconds).padStart(2,"0");
+ $("timebar").style.width=(seconds/60*100)+"%";
 }
-
-async function award(task){
- const uid=auth.currentUser.uid;
- const ref=doc(db,"users",uid);
+async function reward(){
+ const key=today()+"_"+index;
+ if(earnedToday.has(key))return;
  try{
   await runTransaction(db,async tx=>{
-   const snap=await tx.get(ref);
-   if(!snap.exists()) throw new Error("অ্যাকাউন্টের ডেটা পাওয়া যায়নি");
-   let d=snap.data();
-   const day=todayKey();
+   const snap=await tx.get(userRef);
+   let d=snap.data(),day=today();
    let daily=d.day===day?(d.dailyPoints||0):0;
-   let done=d.day===day?d[task]:false;
-
-   if(done) throw new Error("আজকের কাজটি আগেই সম্পন্ন হয়েছে।");
-   if(daily>=500) throw new Error("আজকের ৫০০ পয়েন্টের সীমা পূর্ণ হয়েছে।");
-
-   tx.update(ref,{
+   if(daily>=500)throw Error("আজকের ৫০০ পয়েন্ট পূর্ণ হয়েছে।");
+   tx.update(userRef,{
     points:(d.points||0)+20,
-    dailyPoints:daily+20,
-    day:day,
-    [task]:true
+    dailyPoints:daily+20,day
    });
   });
-  await loadData(uid);
-  return true;
- }catch(e){
-  alert(e.message);
-  await loadData(uid);
-  return false;
- }
+  earnedToday.add(key);
+  await loadPoints();
+ }catch(e){$("feedback").innerHTML+='<p class="small">'+e.message+'</p>'}
 }
-
-$("quizAnswer").onclick=async()=>{
- const ok=await award("quizDone");
- if(ok) $("quizMessage").textContent="সঠিক উত্তর! ২০ পয়েন্ট যোগ হয়েছে।";
-};
-
-$("wrongAnswer").onclick=()=>{
- $("quizMessage").textContent="উত্তরটি সঠিক নয়। আবার চেষ্টা করো।";
-};
-
-$("typingSubmit").onclick=async()=>{
- if($("typing").value.trim() !== $("sample").textContent){
-  $("typingMessage").textContent="লেখাটি মেলেনি। আবার চেষ্টা করো।";
-  return;
+async function mark(correct){
+ answered=true;clearInterval(timer);
+ $("submit").disabled=true;
+ if(correct){
+  $("feedback").innerHTML='<div class="feedback good">সঠিক উত্তর! 🎉 ২০ পয়েন্ট যোগ হয়েছে।</div>';
+  await reward();
+ }else{
+  $("feedback").innerHTML='<div class="feedback bad">ভুল উত্তর! সঠিক উত্তরটি দেখে শেখার চেষ্টা করো।</div>';
  }
- const ok=await award("typingDone");
- if(ok) $("typingMessage").textContent="অভিনন্দন! ২০ পয়েন্ট যোগ হয়েছে।";
+ $("nextInfo").textContent="৩০ সেকেন্ড পর নতুন প্রশ্ন আসবে...";
+ scheduleNext();
+}
+function scheduleNext(){
+ waiting=true;
+ let wait=30;
+ $("timer").textContent="পরের প্রশ্ন: ৩০ সেকেন্ড";
+ const w=setInterval(()=>{
+  wait--;
+  $("timer").textContent="পরের প্রশ্ন: "+wait+" সেকেন্ড";
+  if(wait<=0){
+   clearInterval(w);index++;render();
+  }
+ },1000);
+}
+function selectAnswer(i){
+ if(answered)return;
+ const q=bank[index];
+ document.querySelectorAll(".answer").forEach((b,j)=>{
+  b.disabled=true;
+  if(j===q.correct)b.classList.add("correct");
+  else if(j===i)b.classList.add("wrong");
+ });
+ mark(i===q.correct);
+}
+$("submit").onclick=()=>{
+ if(answered)return;
+ const q=bank[index],v=$("written").value.trim().toLowerCase().replace(/[.!?।,]/g,"").replace(/\s+/g," ");
+ let correct=false;
+ if(q.type==="type")correct=v===q.answer.toLowerCase().replace(/[.!?।,]/g,"").replace(/\s+/g," ");
+ else correct=q.answers.some(a=>v===a.toLowerCase().replace(/[.!?।,]/g,"").replace(/\s+/g," "));
+ mark(correct);
 };
-
-$("logout").onclick=()=>signOut(auth);
+async function loadPoints(){
+ const s=await getDoc(userRef);
+ if(!s.exists())return;
+ let d=s.data(),day=today(),daily=d.day===day?(d.dailyPoints||0):0;
+ $("points").textContent=d.points||0;
+ $("today").textContent=daily;
+ $("dailyBar").style.width=Math.min(100,daily/500*100)+"%";
+}
+async function loadUser(user){
+ userRef=doc(db,"users",user.uid);
+ let s=await getDoc(userRef);
+ if(!s.exists()){
+  await setDoc(userRef,{name:user.displayName||"শিক্ষার্থী",points:0,dailyPoints:0,day:today()});
+ }else if(s.data().day!==today()){
+  await runTransaction(db,async tx=>{
+   const d=await tx.get(userRef);
+   if(d.exists()&&d.data().day!==today())tx.update(userRef,{day:today(),dailyPoints:0});
+  });
+ }
+ $("username").textContent=user.displayName||"শিক্ষার্থী";
+ await loadPoints();
+ shuffleQuestions();render();
+}
+onAuthStateChanged(auth,async user=>{
+ if(user&&user.emailVerified){
+  $("auth").classList.add("hidden");
+  $("app").classList.remove("hidden");
+  try{await loadUser(user)}catch(e){alert("ডেটা লোড হয়নি: "+e.message)}
+ }else{
+  clearInterval(timer);
+  $("auth").classList.remove("hidden");
+  $("app").classList.add("hidden");
+ }
+});
 </script>
 </body>
 </html>
