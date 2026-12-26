@@ -20,17 +20,17 @@ button:disabled{opacity:.6}
 .hidden{display:none}
 #message{padding:12px;background:#eaf2ff;border-radius:9px;margin:12px 0;line-height:1.6}
 .stat{background:#eaf2ff;padding:16px;border-radius:12px;margin:10px 0}
+.option{display:block;width:100%;text-align:left;background:#eaf2ff;color:#14213d;margin:9px 0}
+.option:disabled{opacity:1}
+.option.correct{background:#d1fae5;color:#065f46}
+.option.wrong{background:#fee2e2;color:#991b1b}
 footer{text-align:center;color:#64748b;padding:20px;font-size:13px}
 </style>
 </head>
 <body>
-
 <header>STUDENT EARN BD</header>
-
 <main>
-
 <div id="authArea">
-
 <section class="card">
 <h2>Student Registration</h2>
 <input id="regName" placeholder="শিক্ষার্থীর নাম" maxlength="60">
@@ -39,14 +39,12 @@ footer{text-align:center;color:#64748b;padding:20px;font-size:13px}
 <input id="regConfirm" type="password" placeholder="Confirm Password">
 <button id="registerBtn">Register</button>
 </section>
-
 <section class="card">
 <h2>Student Login</h2>
 <input id="loginEmail" type="email" placeholder="Email Address">
 <input id="loginPassword" type="password" placeholder="Password">
 <button id="loginBtn">Login</button>
 </section>
-
 <div id="message" role="status">প্রথমে Registration করুন অথবা Login করুন।</div>
 </div>
 
@@ -54,147 +52,190 @@ footer{text-align:center;color:#64748b;padding:20px;font-size:13px}
 <h2>Welcome to Student Earn BD!</h2>
 <p>স্বাগতম, <strong id="studentName"></strong></p>
 <p id="studentEmail"></p>
-
 <div class="stat">
 <strong>১২০ ডেমো পয়েন্ট</strong>
 <p>এগুলো শুধু নমুনা পয়েন্ট, বাস্তব টাকা নয়।</p>
 </div>
-
 <h3>শেখার কাজ</h3>
-<p>🧠 সাধারণ জ্ঞান কুইজ</p>
-<p>⌨️ টাইপিং অনুশীলন</p>
-<p>💡 ডিজিটাল দক্ষতা</p>
-
+<button onclick="openQuiz()">🧠 সাধারণ জ্ঞান কুইজ</button>
+<p>⌨️ টাইপিং অনুশীলন (শীঘ্রই আসছে)</p>
+<p>💡 ডিজিটাল দক্ষতা (শীঘ্রই আসছে)</p>
 <button id="logoutBtn">Logout</button>
 </section>
 
+<section id="quizArea" class="card hidden">
+<h2>🧠 সাধারণ জ্ঞান কুইজ</h2>
+<p id="questionNumber"></p>
+<h3 id="questionText"></h3>
+<div id="options"></div>
+<p id="feedback"></p>
+<button id="nextBtn" class="hidden" onclick="nextQuestion()">পরের প্রশ্ন</button>
+<div id="quizResult" class="hidden">
+<h2>কুইজ শেষ!</h2>
+<h3 id="scoreText"></h3>
+<p>এটি শুধু অনুশীলনের ডেমো স্কোর।</p>
+<button onclick="startQuiz()">আবার খেলুন</button>
+<button class="secondary" onclick="closeQuiz()">ড্যাশবোর্ডে ফিরুন</button>
+</div>
+<button class="secondary" id="backBtn" onclick="closeQuiz()">ড্যাশবোর্ডে ফিরুন</button>
+</section>
 </main>
-
 <footer>© 2026 Student Earn BD · Learn • Grow • Grow</footer>
 
 <script type="module">
-import { initializeApp }
-from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
-
+import {initializeApp} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
 import {
- getAuth,
- createUserWithEmailAndPassword,
- signInWithEmailAndPassword,
- sendEmailVerification,
- updateProfile,
- signOut,
- onAuthStateChanged
+getAuth,createUserWithEmailAndPassword,
+signInWithEmailAndPassword,sendEmailVerification,
+updateProfile,signOut,onAuthStateChanged
 } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
 
-// তোমার Firebase configuration
 const firebaseConfig = {
- apiKey: "AIzaSyD2oigXMXAsGvk_znvJtE75WO7IuQ4CreU",
- authDomain: "student-earn-bd-2e5ea.firebaseapp.com",
- projectId: "student-earn-bd-2e5ea",
- storageBucket: "student-earn-bd-2e5ea.firebasestorage.app",
- messagingSenderId: "625594540989",
- appId: "1:625594540989:web:614cc411251267391068d4",
- measurementId: "G-GNCV3P8YX9"
+apiKey:"AIzaSyD2oigXMXAsGvk_znvJtE75WO7IuQ4CreU",
+authDomain:"student-earn-bd-2e5ea.firebaseapp.com",
+projectId:"student-earn-bd-2e5ea",
+storageBucket:"student-earn-bd-2e5ea.firebasestorage.app",
+messagingSenderId:"625594540989",
+appId:"1:625594540989:web:614cc411251267391068d4",
+measurementId:"G-GNCV3P8YX9"
 };
 
-const app = initializeApp(firebaseConfig);
-const auth = getAuth(app);
+const app=initializeApp(firebaseConfig);
+const auth=getAuth(app);
+const message=document.getElementById("message");
+function showMessage(t){message.textContent=t;}
 
-const message = document.getElementById("message");
+document.getElementById("registerBtn").onclick=async()=>{
+const name=document.getElementById("regName").value.trim();
+const email=document.getElementById("regEmail").value.trim();
+const password=document.getElementById("regPassword").value;
+const confirm=document.getElementById("regConfirm").value;
+if(!name||!email||!password||!confirm){showMessage("সব ঘর পূরণ করুন।");return;}
+if(password.length<6){showMessage("Password কমপক্ষে ৬ অক্ষরের হতে হবে।");return;}
+if(password!==confirm){showMessage("দুটি Password মিলছে না।");return;}
+try{
+const result=await createUserWithEmailAndPassword(auth,email,password);
+await updateProfile(result.user,{displayName:name});
+await sendEmailVerification(result.user);
+await signOut(auth);
+showMessage("Registration সফল! ইমেইলের Verification Link-এ ক্লিক করে Login করুন।");
+}catch(e){showMessage("সমস্যা হয়েছে: "+e.message);}
+};
 
-function showMessage(text){
- message.textContent = text;
+document.getElementById("loginBtn").onclick=async()=>{
+const email=document.getElementById("loginEmail").value.trim();
+const password=document.getElementById("loginPassword").value;
+if(!email||!password){showMessage("Email ও Password দিন।");return;}
+try{
+const result=await signInWithEmailAndPassword(auth,email,password);
+await result.user.reload();
+if(!result.user.emailVerified){
+await signOut(auth);
+showMessage("আগে আপনার Email Verification সম্পন্ন করুন।");
+return;
 }
+showMessage("Login সফল হয়েছে!");
+}catch(e){showMessage("Login হয়নি: "+e.message);}
+};
 
-document.getElementById("registerBtn").addEventListener("click", async ()=>{
- const name = document.getElementById("regName").value.trim();
- const email = document.getElementById("regEmail").value.trim();
- const password = document.getElementById("regPassword").value;
- const confirm = document.getElementById("regConfirm").value;
+document.getElementById("logoutBtn").onclick=async()=>{
+await signOut(auth);
+showMessage("আপনি Logout করেছেন।");
+};
 
- if(!name || !email || !password || !confirm){
-  showMessage("সব ঘর পূরণ করুন।");
-  return;
- }
-
- if(password.length < 6){
-  showMessage("Password কমপক্ষে ৬ অক্ষরের হতে হবে।");
-  return;
- }
-
- if(password !== confirm){
-  showMessage("দুটি Password মিলছে না।");
-  return;
- }
-
- try{
-  const result = await createUserWithEmailAndPassword(auth,email,password);
-
-  await updateProfile(result.user,{
-   displayName:name
-  });
-
-  await sendEmailVerification(result.user);
-  await signOut(auth);
-
-  showMessage("Registration সফল হয়েছে! আপনার Email-এ Verification Link পাঠানো হয়েছে। Email যাচাই করে Login করুন।");
-
- }catch(error){
-  showMessage("সমস্যা হয়েছে: "+error.message);
- }
+onAuthStateChanged(auth,async user=>{
+if(user){
+await user.reload();
+if(!user.emailVerified){await signOut(auth);return;}
+document.getElementById("authArea").classList.add("hidden");
+document.getElementById("dashboard").classList.remove("hidden");
+document.getElementById("studentName").textContent=user.displayName||"Student";
+document.getElementById("studentEmail").textContent=user.email||"";
+}else{
+document.getElementById("authArea").classList.remove("hidden");
+document.getElementById("dashboard").classList.add("hidden");
+document.getElementById("quizArea").classList.add("hidden");
+}
 });
 
-document.getElementById("loginBtn").addEventListener("click",async ()=>{
- const email = document.getElementById("loginEmail").value.trim();
- const password = document.getElementById("loginPassword").value;
+const questions=[
+{q:"বাংলাদেশের রাজধানী কোনটি?",a:["ঢাকা","চট্টগ্রাম","খুলনা","রাজশাহী"],c:0},
+{q:"বাংলাদেশের জাতীয় ফুল কোনটি?",a:["গোলাপ","শাপলা","জবা","বেলি"],c:1},
+{q:"পৃথিবীর বৃহত্তম মহাসাগর কোনটি?",a:["ভারত মহাসাগর","আটলান্টিক","প্রশান্ত মহাসাগর","আর্কটিক"],c:2},
+{q:"সূর্য কোন দিক থেকে ওঠে?",a:["পশ্চিম","উত্তর","দক্ষিণ","পূর্ব"],c:3},
+{q:"বাংলাদেশের জাতীয় ফল কোনটি?",a:["আম","কাঁঠাল","লিচু","কলা"],c:1},
+{q:"এক সপ্তাহে কয় দিন?",a:["৫ দিন","৬ দিন","৭ দিন","৮ দিন"],c:2},
+{q:"পানির রাসায়নিক সংকেত কী?",a:["CO2","O2","H2O","NaCl"],c:2},
+{q:"বাংলাদেশের জাতীয় পাখি কোনটি?",a:["দোয়েল","কাক","ময়না","টিয়া"],c:0},
+{q:"কম্পিউটারের মস্তিষ্ক বলা হয় কাকে?",a:["মনিটর","CPU","মাউস","কিবোর্ড"],c:1},
+{q:"এক বছরে কয় মাস?",a:["১০ মাস","১১ মাস","১২ মাস","১৩ মাস"],c:2}
+];
 
- if(!email || !password){
-  showMessage("Email ও Password দিন।");
-  return;
- }
+let current=0,score=0,answered=false;
 
- try{
-  const result = await signInWithEmailAndPassword(auth,email,password);
-
-  await result.user.reload();
-
-  if(!result.user.emailVerified){
-   await signOut(auth);
-   showMessage("আগে আপনার Email Verification সম্পন্ন করুন।");
-   return;
-  }
-
-  showMessage("Login সফল হয়েছে!");
-
- }catch(error){
-  showMessage("Login হয়নি: "+error.message);
- }
+window.openQuiz=()=>{
+document.getElementById("dashboard").classList.add("hidden");
+document.getElementById("quizArea").classList.remove("hidden");
+startQuiz();
+};
+window.closeQuiz=()=>{
+document.getElementById("quizArea").classList.add("hidden");
+document.getElementById("dashboard").classList.remove("hidden");
+};
+window.startQuiz=()=>{
+current=0;score=0;
+document.getElementById("quizResult").classList.add("hidden");
+document.getElementById("backBtn").classList.remove("hidden");
+showQuestion();
+};
+function showQuestion(){
+answered=false;
+const q=questions[current];
+document.getElementById("questionNumber").textContent=`প্রশ্ন ${current+1}/${questions.length}`;
+document.getElementById("questionText").textContent=q.q;
+document.getElementById("feedback").textContent="";
+document.getElementById("nextBtn").classList.add("hidden");
+const box=document.getElementById("options");
+box.innerHTML="";
+q.a.forEach((answer,index)=>{
+const b=document.createElement("button");
+b.className="option";
+b.textContent=answer;
+b.onclick=()=>chooseAnswer(index);
+box.appendChild(b);
 });
-
-document.getElementById("logoutBtn").addEventListener("click",async ()=>{
- await signOut(auth);
- showMessage("আপনি Logout করেছেন।");
+}
+function chooseAnswer(index){
+if(answered)return;
+answered=true;
+const q=questions[current];
+const buttons=document.querySelectorAll(".option");
+buttons.forEach((b,i)=>{
+b.disabled=true;
+if(i===q.c)b.classList.add("correct");
+if(i===index&&index!==q.c)b.classList.add("wrong");
 });
-
-onAuthStateChanged(auth,async (user)=>{
- if(user){
-  await user.reload();
-
-  if(!user.emailVerified){
-   await signOut(auth);
-   return;
-  }
-
-  document.getElementById("authArea").classList.add("hidden");
-  document.getElementById("dashboard").classList.remove("hidden");
-  document.getElementById("studentName").textContent=user.displayName || "Student";
-  document.getElementById("studentEmail").textContent=user.email || "";
-
- }else{
-  document.getElementById("authArea").classList.remove("hidden");
-  document.getElementById("dashboard").classList.add("hidden");
- }
-});
+if(index===q.c){score+=10;document.getElementById("feedback").textContent="সঠিক উত্তর! +১০ ডেমো পয়েন্ট";}
+else{document.getElementById("feedback").textContent="ভুল উত্তর। সঠিক উত্তরটি সবুজ রঙে দেখানো হয়েছে।";}
+if(current===questions.length-1){
+document.getElementById("nextBtn").textContent="ফলাফল দেখুন";
+}else{
+document.getElementById("nextBtn").textContent="পরের প্রশ্ন";
+}
+document.getElementById("nextBtn").classList.remove("hidden");
+}
+window.nextQuestion=()=>{
+current++;
+if(current<questions.length){showQuestion();return;}
+document.getElementById("questionNumber").textContent="";
+document.getElementById("questionText").textContent="";
+document.getElementById("options").innerHTML="";
+document.getElementById("feedback").textContent="";
+document.getElementById("nextBtn").classList.add("hidden");
+document.getElementById("backBtn").classList.add("hidden");
+document.getElementById("quizResult").classList.remove("hidden");
+document.getElementById("scoreText").textContent=`তোমার স্কোর: ${score} / 100`;
+};
 </script>
 </body>
 </html>
